@@ -1,0 +1,326 @@
+#LyX 2.3 created this file. For more info see http://www.lyx.org/
+\lyxformat 544
+\begin_document
+\begin_header
+\save_transient_properties true
+\origin unavailable
+\textclass article
+\use_default_options true
+\maintain_unincluded_children false
+\language english
+\language_package default
+\inputencoding auto
+\fontencoding global
+\font_roman "default" "default"
+\font_sans "default" "default"
+\font_typewriter "default" "default"
+\font_math "auto" "auto"
+\font_default_family default
+\use_non_tex_fonts false
+\font_sc false
+\font_osf false
+\font_sf_scale 100 100
+\font_tt_scale 100 100
+\use_microtype false
+\use_dash_ligatures true
+\graphics default
+\default_output_format default
+\output_sync 0
+\bibtex_command default
+\index_command default
+\paperfontsize default
+\spacing single
+\use_hyperref false
+\papersize default
+\use_geometry true
+\use_package amsmath 1
+\use_package amssymb 1
+\use_package cancel 1
+\use_package esint 1
+\use_package mathdots 1
+\use_package mathtools 1
+\use_package mhchem 1
+\use_package stackrel 1
+\use_package stmaryrd 1
+\use_package undertilde 1
+\cite_engine basic
+\cite_engine_type default
+\biblio_style plain
+\use_bibtopic false
+\use_indices false
+\paperorientation portrait
+\suppress_date false
+\justification true
+\use_refstyle 1
+\use_minted 0
+\index Index
+\shortcut idx
+\color #008000
+\end_index
+\leftmargin 2cm
+\topmargin 2cm
+\rightmargin 2cm
+\bottommargin 2cm
+\headheight 1cm
+\headsep 1cm
+\footskip 1cm
+\secnumdepth 3
+\tocdepth 3
+\paragraph_separation indent
+\paragraph_indentation default
+\is_math_indent 0
+\math_numbering_side default
+\quotes_style english
+\dynamic_quotes 0
+\papercolumns 1
+\papersides 1
+\paperpagestyle default
+\tracking_changes false
+\output_changes false
+\html_math_output 0
+\html_css_as_file 0
+\html_be_strict false
+\end_header
+
+\begin_body
+
+\begin_layout Title
+MATNET: A MATLAB based Network Simulator
+\end_layout
+
+\begin_layout Section
+Introduction
+\end_layout
+
+\begin_layout Standard
+Our goal is to design a network simulator that takes advantage of the MATLAB
+ framework and use a combination both time and event based simulation models.
+ The current network simulators like NS3, OPNET, Glomosimm etc., are particularly
+ designed with minimal consideration for applications outside of networking
+ infrastructure.
+ With the design of this simulator, we hope to overcome this difficulty.
+ MATLAB is commonly used by for applications such as design of control systems,
+ machine learning, computer vision and image processing and is poised to
+ cater to a wide variety of applications.
+ It will be helpful in this scenario to have a networking interface that
+ is accurate and easily configurable to be included along with other application
+s.
+ This form of simulation environment could be helpful in a variety of applicatio
+ns.
+ For example, Vehicle to vehicle (V2V) communication networks could be used
+ along with vehicular control systems to predict a more accurate performance
+ of network protocol selection with vehicular control system dynamics.
+ It could also be used in conjunction with Unmanned Areal Vehicle (UAV)
+ swarms to find how the network protocols affect connectivity and communication
+ issues in high mobility scenarios.
+ In this chapter we address the various features of the simulator and the
+ algorithms used to construct the simulator.
+ 
+\end_layout
+
+\begin_layout Section
+Algorithm
+\end_layout
+
+\begin_layout Standard
+Current Implementation contains stages 2 - 4 of the OSI model which includes
+ the Transport Layer(TCP), Network Layer which includes Routing and Data
+ Link Layer followed by the MAC and Physical Layer.
+ The unique aspect of this simulator is the integration of both Event and
+ Time Based techniques.
+ The entire simulation operates in two stages:
+\end_layout
+
+\begin_layout Enumerate
+Time based simulation execution
+\end_layout
+
+\begin_layout Enumerate
+Event based simulation execution
+\end_layout
+
+\begin_layout Standard
+In the first stage, the aspects of the system like mobility, physical conditions
+, data arrival times are simulated and the following are created:
+\end_layout
+
+\begin_layout Enumerate
+The mobility of the node for a time of 
+\begin_inset Formula $T$
+\end_inset
+
+ seconds.
+\end_layout
+
+\begin_deeper
+\begin_layout Enumerate
+This allows the use of complex coordinated mobility patterns, or to import
+ mobility patterns from real world runs.
+ 
+\end_layout
+
+\begin_layout Enumerate
+The mobility can also be updated and changed based on event triggers.
+\end_layout
+
+\end_deeper
+\begin_layout Enumerate
+The arrival of data to be transmitted (Eg: video data to be transmitted)
+ are simulated and added as events at different times.
+\end_layout
+
+\begin_layout Enumerate
+The physical conditions like weather, obstacles etc can also be included.
+ (Not included in current version)
+\end_layout
+
+\begin_layout Standard
+The second stage is highly similar to NS3 in that the whole network is simulated
+ with TCP scheme, routing algorithms, MAC and physical layers.
+ To keep things simpler and to enable extensions in the future with ease,
+ only three types of events are considered:
+\end_layout
+
+\begin_layout Enumerate
+receive packet 
+\end_layout
+
+\begin_deeper
+\begin_layout Enumerate
+This is activated when a node receives a full packet
+\end_layout
+
+\end_deeper
+\begin_layout Enumerate
+transmission opportunity (Relates to MAC)
+\end_layout
+
+\begin_deeper
+\begin_layout Enumerate
+Here the node obtains a transmission opportunity to communicate with another
+ neighbour node
+\end_layout
+
+\end_deeper
+\begin_layout Enumerate
+broadcast packet
+\end_layout
+
+\begin_deeper
+\begin_layout Enumerate
+This event is used to broadcast control messages; Eg: Hello packets in OLSR
+ and OLSR-CP
+\end_layout
+
+\end_deeper
+\begin_layout Enumerate
+Switch Node status (Relates to MAC)
+\end_layout
+
+\begin_deeper
+\begin_layout Enumerate
+This corresponds to the event where a node changes status from Tx to Rx
+ or the other way around.
+\end_layout
+
+\end_deeper
+\begin_layout Standard
+Each event is logged into the event log along with the event id, event action
+ from one of the above, time of execution, node where the event occurs,
+ the packet corresponding to the event if present (or) a node status change
+ event (or) timer expiry event.
+ During each iteration the events are ordered by event time and the event
+ which is closest to the network time gets executed.
+ A partial flowchart showing the different events and their functions are
+ shown in figure 
+\begin_inset CommandInset ref
+LatexCommand ref
+reference "fig:Event-Triggered-Processes"
+plural "false"
+caps "false"
+noprefix "false"
+
+\end_inset
+
+.
+\begin_inset Float figure
+wide false
+sideways false
+status open
+
+\begin_layout Plain Layout
+
+\end_layout
+
+\begin_layout Plain Layout
+\align center
+\begin_inset Graphics
+	filename event_flows.png
+	lyxscale 30
+	width 15cm
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Plain Layout
+\begin_inset Caption Standard
+
+\begin_layout Plain Layout
+\begin_inset CommandInset label
+LatexCommand label
+name "fig:Event-Triggered-Processes"
+
+\end_inset
+
+Event Triggered Processes
+\end_layout
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Plain Layout
+
+\end_layout
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Subsection
+Currently Simulated Protocols
+\end_layout
+
+\begin_layout Standard
+Currently there are two routing protocols simulated:
+\end_layout
+
+\begin_layout Enumerate
+OLSR
+\end_layout
+
+\begin_layout Enumerate
+OLSR-CP
+\end_layout
+
+\begin_layout Standard
+The structure of the hello messages and the algorithms are summarized in
+ Chapter 4.
+ 
+\end_layout
+
+\begin_layout Section
+Functions
+\end_layout
+
+\begin_layout Standard
+Here we give a brief overview of all the functions and objects present in
+ this simulator.
+\end_layout
+
+\end_body
+\end_document

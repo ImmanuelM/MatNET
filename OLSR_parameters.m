@@ -1,0 +1,19 @@
+%% OLSR_Parameters
+
+%This details the message intervals in seconds 
+
+
+HELLO_INTERVAL = 2; 
+REFRESH_INTERVAL = 2;
+TC_INTERVAL = 5;
+MID_INTERVAL = TC_INTERVAL;
+HNA_INTERVAL = TC_INTERVAL;
+
+NEIGHB_HOLD_TIME      = 3 * REFRESH_INTERVAL;
+TOP_HOLD_TIME         = 3 * TC_INTERVAL;
+DUP_HOLD_TIME         = 30;  %seconds
+MID_HOLD_TIME         = 3 * MID_INTERVAL;
+HNA_HOLD_TIME         = 3 * HNA_INTERVAL;
+
+save('OLSR_Parameters.mat','HELLO_INTERVAL','REFRESH_INTERVAL','TC_INTERVAL','MID_INTERVAL','HNA_INTERVAL');
+

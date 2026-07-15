@@ -1,0 +1,11 @@
+# MATLAB editor autosaves
+*.asv
+*.m~
+
+# LyX / editor backups
+*.lyx~
+*~
+
+# OS / misc
+Thumbs.db
+.DS_Store
