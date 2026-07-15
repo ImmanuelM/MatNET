@@ -2,6 +2,9 @@
 *.asv
 *.m~
 
+# Simulation output videos (large binaries; regenerable)
+*.avi
+
 # LyX / editor backups
 *.lyx~
 *~
